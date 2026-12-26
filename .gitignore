@@ -1,0 +1,10 @@
+node_modules/
+
+# Environment files
+.env
+.env.*
+env.1.env
+!.env.example
+
+# Uploads
+uploads/

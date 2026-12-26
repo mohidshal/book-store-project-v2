@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seller Panel</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">Seller Panel</div>
+      <div class="shop" id="shopName"></div>
+      <div class="nav">
+        <button class="active" data-page="booksPage">My Books</button>
+        <button data-page="ordersPage">Orders</button>
+      </div>
+      <button class="logout" id="logoutBtn">Logout</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+      <div class="stats">
+        <div class="stat"><span>Total books</span><strong id="statBooks">0</strong></div>
+        <div class="stat"><span>Copies in stock</span><strong id="statStock">0</strong></div>
+        <div class="stat"><span>Out of stock</span><strong id="statOut">0</strong></div>
+        <div class="stat"><span>Pending orders</span><strong id="statPending">0</strong></div>
+      </div>
+
+      <!-- BOOKS PAGE -->
+      <section id="booksPage">
+        <div class="page-head">
+          <h2>My Books</h2>
+          <button class="btn btn-amber" id="addBookBtn">+ Add new book</button>
+        </div>
+        <div id="booksList" class="books"></div>
+      </section>
+
+      <!-- ORDERS PAGE -->
+      <section id="ordersPage" class="hidden">
+        <div class="page-head">
+          <h2>Orders</h2>
+        </div>
+        <div id="ordersList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ADD / EDIT BOOK MODAL -->
+  <div id="bookModal" class="modal-bg hidden">
+    <form class="modal" id="bookForm">
+      <h3 id="modalTitle">Add new book</h3>
+      <div id="formError" class="error-box hidden"></div>
+
+      <div class="field">
+        <label>Book title</label>
+        <input type="text" name="title" required />
+      </div>
+      <div class="field">
+        <label>Author</label>
+        <input type="text" name="author" required />
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Price (Rs)</label>
+          <input type="number" name="price" min="1" required />
+        </div>
+        <div class="field">
+          <label>Stock</label>
+          <input type="number" name="stock" min="0" value="1" required />
+        </div>
+      </div>
+      <div class="field">
+        <label>Book condition</label>
+        <select name="condition">
+          <option>New</option>
+          <option>Like New</option>
+          <option selected>Good</option>
+          <option>Fair</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Description</label>
+        <textarea name="description" rows="3"></textarea>
+      </div>
+      <div class="field">
+        <label>Book pictures</label>
+        <input type="file" name="images" id="imageInput" accept="image/*" multiple />
+        <p class="hint">Up to 4 pictures, 2MB each. On edit, new pictures replace the old ones.</p>
+        <div class="preview" id="preview"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn" id="saveBtn">Save book</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
