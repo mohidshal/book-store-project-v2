@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buyer Login | Old Books Store</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="auth.js" defer></script>
+
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-brand">
+
+            <div class="brand-logo">B</div>
+
+            <div>
+                <h2>Old Books Store</h2>
+                <p>BUYER LOGIN</p>
+            </div>
+
+        </div>
+
+
+        <div class="auth-card">
+
+            <div class="auth-heading">
+
+                <span>WELCOME BACK</span>
+
+                <h1>Login to Account</h1>
+
+                <p>
+                    Sign in to continue your bookstore experience.
+                </p>
+
+            </div>
+
+
+            <form id="login-form">
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                </div>
+
+
+                <p id="auth-message" class="auth-message"></p>
+
+
+                <button type="submit" class="auth-submit">
+                    Login
+                </button>
+
+            </form>
+
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </p>
+
+            <a href="index.html" class="back-home">
+                ← Back to Homepage
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
