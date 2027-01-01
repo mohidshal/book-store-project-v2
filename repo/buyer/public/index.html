@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buyer Panel | Old Books Store</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">B</div>
+
+                <div>
+                    <h2>Buyer Panel</h2>
+                    <p>BOOK MARKETPLACE</p>
+                </div>
+            </div>
+
+            <p class="menu-heading">MENU</p>
+
+            <nav class="sidebar-menu">
+
+                <button class="nav-link active" data-view="browse">
+                    <span>⌕</span> Browse Books
+                </button>
+
+                <button class="nav-link" data-view="cart">
+                    <span>🛒</span> My Cart
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+
+                <button class="nav-link" data-view="orders">
+                    <span>▤</span> My Orders
+                </button>
+
+                <button class="nav-link" data-view="account">
+                    <span>◉</span> My Account
+                </button>
+
+                <div id="account-actions" class="account-actions"></div>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="user-avatar">G</div>
+
+                <div class="user-info">
+                    <strong>Guest Student</strong>
+                    <small>Buyer Account</small>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="topbar">
+
+                <div>
+                    <p class="welcome-text">WELCOME TO OUR BOOKSTORE</p>
+                    <h1 id="page-title">Browse Books</h1>
+                </div>
+
+                <button class="top-cart-btn" data-view="cart">
+                    🛒 My Cart
+                    <span id="top-cart-count">0</span>
+                </button>
+
+            </header>
+
+
+            <!-- Browse Books View -->
+            <section class="view active" id="browse-view">
+
+                <!-- Hero Section -->
+                <div class="hero">
+
+                    <div>
+                        <span class="hero-tag">
+                            YOUR STUDENT BOOK MARKETPLACE
+                        </span>
+
+                        <h2>
+                            Find Your Books.<br>
+                            <span>Save More, Learn More.</span>
+                        </h2>
+
+                        <p>
+                            Discover affordable diploma and college
+                            textbooks from verified sellers.
+                        </p>
+
+                        <a href="#book-list" class="hero-btn">
+                            Explore Books
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <!-- Search and Filters -->
+                
+<!-- Search and Filters -->
+<div class="section-heading" id="book-list">
+
+    <div>
+        <h2>Available Books</h2>
+        <p>Explore our collection of study materials.</p>
+    </div>
+
+    <span id="book-count">Loading books...</span>
+
+</div>
+
+
+<div class="filter-container">
+
+    <!-- Search Books -->
+    <div class="search-box">
+
+        <span>⌕</span>
+
+        <input
+            type="search"
+            id="search-input"
+            placeholder="Search book title, author or category..."
+        >
+
+    </div>
+
+
+    <!-- Category Filter -->
+    <select id="category-filter">
+
+        <option value="">All Categories</option>
+
+        <option value="Computer Science">Computer Science</option>
+
+        <option value="Mathematics">Mathematics</option>
+
+        <option value="Physics">Physics</option>
+
+        <option value="Electrical">Electrical</option>
+
+        <option value="Mechanical">Mechanical</option>
+
+    </select>
+
+
+    <!-- Condition Filter -->
+    <select id="condition-filter">
+
+        <option value="">All Conditions</option>
+
+        <option value="New">New</option>
+
+        <option value="Like New">Like New</option>
+
+        <option value="Good">Good</option>
+
+        <option value="Fair">Fair</option>
+
+    </select>
+
+
+    <!-- Sort Books -->
+    <select id="sort-filter">
+
+        <option value="newest">Newest First</option>
+
+        <option value="price-low">Price: Low to High</option>
+
+        <option value="price-high">Price: High to Low</option>
+
+    </select>
+
+</div>
+
+
+<!-- Loading Message -->
+<p id="loading-message">
+    Loading available books...
+</p>
+
+
+<!-- Error Message -->
+<p id="error-message" class="hidden"></p>
+
+
+<!-- Books Grid -->
+<div class="book-grid" id="book-grid"></div>
+
+
+
+                <!-- Books Grid -->
+                <div class="book-grid" id="book-grid"></div>
+
+            </section>
+
+
+            <!-- Cart View -->
+            <section class="view" id="cart-view">
+
+                <div class="section-heading">
+                    <h2>My Shopping Cart</h2>
+                    <p>Review the books you have selected.</p>
+                </div>
+
+                <div id="cart-content"></div>
+
+            </section>
+
+            <!-- Checkout View -->
+<section class="view" id="checkout-view">
+
+    <div class="section-heading">
+        <h2>Checkout</h2>
+        <p>Enter your delivery information to place your order.</p>
+    </div>
+
+    <div class="checkout-layout">
+
+        <form id="checkout-form">
+
+            <div class="checkout-card">
+                <h3>Delivery Information</h3>
+
+                <label for="customer-name">Full Name</label>
+                <input
+                    type="text"
+                    id="customer-name"
+                    required
+                    placeholder="Enter your full name"
+                >
+
+                <label for="customer-phone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="customer-phone"
+                    required
+                    placeholder="03XXXXXXXXX"
+                >
+
+                <label for="customer-address">Delivery Address</label>
+                <textarea
+                    id="customer-address"
+                    required
+                    placeholder="Enter your complete delivery address"
+                ></textarea>
+
+                <label for="customer-city">City</label>
+                <input
+                    type="text"
+                    id="customer-city"
+                    required
+                    placeholder="Enter your city"
+                >
+            </div>
+
+            <div class="checkout-card">
+                <h3>Payment Method</h3>
+
+                <label class="payment-option">
+                    <input
+                        type="radio"
+                        name="payment-method"
+                        value="COD"
+                        checked
+                    >
+                    Cash on Delivery
+                </label>
+            </div>
+
+            <button type="submit" class="checkout-btn">
+                Place Order
+            </button>
+
+        </form>
+
+        <div class="checkout-card">
+            <h3>Order Summary</h3>
+            <div id="checkout-summary"></div>
+        </div>
+
+    </div>
+
+</section>
+
+
+            <!-- Orders View -->
+            <section class="view" id="orders-view">
+
+                <div class="section-heading">
+                    <h2>My Orders</h2>
+                    <p>View and track your book purchases.</p>
+                </div>
+
+                <div id="orders-content"></div>
+
+            </section>
+
+
+            <!-- Account View -->
+            <section class="view" id="account-view">
+
+                <div class="section-heading">
+                    <h2>My Account</h2>
+                    <p>Manage your buyer profile.</p>
+                </div>
+
+                <div id="account-content"></div>
+
+            </section>
+
+
+            <footer>
+                <p>© 2026 Old Books Store. All Rights Reserved.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- Book Details Modal -->
+    
+<!-- Book Details Modal -->
+<div class="modal" id="book-modal" hidden>
+
+    <!-- Modal Background -->
+    <div
+        class="modal-backdrop"
+        data-close-modal
+    ></div>
+
+
+    <!-- Modal Content -->
+    <div class="modal-content">
+
+        <button
+            class="modal-close"
+            data-close-modal
+            aria-label="Close"
+        >
+            &times;
+        </button>
+
+        <!-- Book Details Generated by JavaScript -->
+        <div id="modal-details"></div>
+
+    </div>
+
+</div>
+
+
+
+    <!-- Notification -->
+    <div class="toast" id="toast"></div>
+
+
+    <script src="app.js"></script>
+    <script src="buyer-session.js"></script>
+
+</body>
+</html>
